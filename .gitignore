@@ -4,3 +4,6 @@ Thumbs.db
 .vscode/
 # rendered audio intermediates (only the mp3 is published)
 *.wav
+# wrangler local state
+.wrangler/
+node_modules/

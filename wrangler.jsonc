@@ -1,0 +1,9 @@
+{
+  // Static site on Cloudflare Workers: serve this folder as-is, no build step.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}

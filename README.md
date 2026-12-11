@@ -25,6 +25,14 @@ python -m http.server 5500
 
 Serve it over HTTP rather than opening `index.html` directly: browsers block audio analysis for `file://` pages.
 
+## Deploy
+
+Hosted on Cloudflare Workers as a static site. [`wrangler.jsonc`](wrangler.jsonc) serves the repo folder as-is (no build step), and [`.assetsignore`](.assetsignore) keeps the README, tooling and config out of the published site.
+
+```sh
+npx wrangler deploy
+```
+
 ## Music
 
 "Paper Skies" (`assets/audio/paper-skies.mp3`) is an original piece made for this site: gentle piano arpeggios, a string pad, celesta sparkles and an airy lead over soft drums, in a cinematic anime-film mood (78 BPM, D major). It is synthesized entirely in code by [`tools/compose-track.py`](tools/compose-track.py) (NumPy + SciPy), so there are no samples and no third-party rights. To regenerate it:

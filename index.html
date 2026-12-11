@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pragyansh Suman · Developer Portfolio</title>
+    <meta name="description" content="Pragyansh Suman: CS (AI-ML) student at SRMIST who designs and ships full products, from AI agent factories and offline-first apps to civic tech and literacy apps for kids.">
+    <meta name="author" content="Pragyansh Suman">
+    <meta name="theme-color" content="#330066">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pragyansh Suman · Developer Portfolio">
+    <meta property="og:description" content="AI agents, offline-first apps, civic tech and apps for kids, all designed and shipped end to end.">
+    <meta property="og:image" content="assets/me.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23ffeb00' stroke='%23000' stroke-width='5'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23ff2a85' stroke='%23000' stroke-width='1.5'%3EPS%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.34-.02-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9V9Z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></g></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 2.5h8l5 5v14H6z"/><path d="M14 2.5v5h5M9 13h7M9 17h7"/></g></symbol>
+    </svg>
+
+    <!-- Custom Cursor Elements -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="custom-cursor-trail" class="custom-cursor-trail"></div>
+
+    <div class="impact-frame" id="impact-frame">
+        <div class="impact-text">BOOM</div>
+    </div>
+    <canvas id="bg-canvas"></canvas>
+    <!-- Global always-on beats canvas (stays fixed at bottom of screen at all times) -->
+    <canvas id="global-beats-canvas"></canvas>
+
+    <!-- UI Overlay -->
+    <div class="ui-layer">
+        <nav class="navbar">
+            <a href="#top" class="logo" aria-label="Pragyansh Suman, back to top">PS<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#experience">EXPERIENCE</a></li>
+                <li><a href="#work">WORK</a></li>
+                <li><a href="#skills">TOOLKIT</a></li>
+                <li><a href="#journey">STORY</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+            <div class="music-player">
+                <button id="play-btn" class="btn">
+                    <span class="icon">▶</span> START EXPERIENCE
+                </button>
+                <div class="track-info">
+                    <span class="pulse-dot"></span>
+                    <p>WAITING FOR AUDIO...</p>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container">
+            <header class="hero" id="top">
+                <div class="floating-kanji">音楽</div>
+                <div class="hero-character" role="img" aria-label="Portrait of Pragyansh Suman">
+                    <span class="hero-sticker">B.TECH CSE · AI-ML<br><strong>SRMIST '27</strong></span>
+                </div>
+                <p class="sub-text">Hi, I'm</p>
+                <h1 class="hero-name">
+                    <span class="glitch-text" data-text="PRAGYANSH">PRAGYANSH</span>
+                    <span class="glitch-text offset-color" data-text="SUMAN">SUMAN</span>
+                </h1>
+                <p class="hero-role" aria-live="polite">I build <span class="typer" id="typer">AI agents that test themselves</span><span class="caret" aria-hidden="true"></span></p>
+                <p class="hero-desc">Computer science (AI-ML) student at SRM Institute of Science and Technology. I design and ship complete products: LLM pipelines, Postgres backends, WebGL worlds and mobile apps for kids.</p>
+                <div class="hero-ctas">
+                    <a href="#work" class="btn btn-large">VIEW MY WORK</a>
+                    <a href="https://github.com/PragyanshSuman/resume/blob/main/Pragyansh_Suman_Resume.pdf" class="btn btn-large btn-alt" target="_blank" rel="noopener">
+                        <svg class="ico"><use href="#i-doc"/></svg> RÉSUMÉ
+                    </a>
+                </div>
+                <ul class="hero-social" aria-label="Find me online">
+                    <li><a href="https://github.com/PragyanshSuman" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico"><use href="#i-github"/></svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/pragyansh-suman" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg></a></li>
+                    <li><a href="mailto:pragyanshsuman47@gmail.com" aria-label="Email"><svg class="ico"><use href="#i-mail"/></svg></a></li>
+                </ul>
+            </header>
+
+            <ul class="stat-strip" aria-label="Quick stats">
+                <li><strong data-count="6">6</strong><span>flagship products shipped</span></li>
+                <li><strong data-count="3">3</strong><span>live apps you can try today</span></li>
+                <li><strong data-count="35" data-suffix="+">35+</strong><span>public repos on GitHub</span></li>
+                <li><strong data-count="2">2</strong><span>internships: robotics &amp; fleet tech</span></li>
+            </ul>
+        </main>
+
+        <div class="marquee-container">
+            <div class="marquee-content" id="marquee">
+                <span>NEXT.JS</span> • <span>REACT NATIVE</span> • <span>FASTAPI</span> • <span>LLM AGENTS</span> • <span>WEBGL2</span> • <span>POSTGRES</span> • <span>ON-DEVICE ML</span> • <span>OFFLINE-FIRST</span> •
+                <span>NEXT.JS</span> • <span>REACT NATIVE</span> • <span>FASTAPI</span> • <span>LLM AGENTS</span> • <span>WEBGL2</span> • <span>POSTGRES</span> • <span>ON-DEVICE ML</span> • <span>OFFLINE-FIRST</span> •
+            </div>
+        </div>
+
+        <main class="container">
+            <!-- About Section / Comic Panels -->
+            <section id="about" class="comic-section">
+                <h2 class="section-title">ABOUT ME <span class="kanji">私について</span></h2>
+                <div class="comic-grid">
+                    <div class="panel panel-1">
+                        <h3>WHO I AM</h3>
+                        <p>I'm a CS student specialising in AI &amp; ML at SRMIST, originally from Baijnath in the hills of Himachal Pradesh.</p>
+                        <p class="panel-sub">I like software that's useful on the day it ships: real data, real users, no hand-waving. Lately that means LLM agent pipelines, on-device machine learning, WebGL, and full-stack platforms on Postgres.</p>
+                    </div>
+                    <div class="panel panel-2">
+                        <h3>WHAT I BUILD</h3>
+                        <ul class="build-list">
+                            <li><strong>FULL-STACK WEB</strong><span>Next.js · FastAPI · Postgres</span></li>
+                            <li><strong>AI &amp; LLM AGENTS</strong><span>RAG · evals · LLM judges</span></li>
+                            <li><strong>MOBILE APPS</strong><span>React Native · Expo</span></li>
+                            <li><strong>ON-DEVICE ML</strong><span>speech · handwriting · vision</span></li>
+                            <li><strong>3D &amp; CREATIVE</strong><span>WebGL2 · Web Audio</span></li>
+                        </ul>
+                    </div>
+                    <div class="panel panel-3">
+                        <div class="panel-inner">
+                            <h3>HOW I BUILD</h3>
+                            <ul class="principles">
+                                <li><b>🔒 PRIVATE BY DEFAULT</b>End-to-end encryption and on-device models, so data stays with its owner.</li>
+                                <li><b>📴 WORKS OFFLINE</b>Installable PWAs and local-first data that survive a bad network.</li>
+                                <li><b>🧪 HONEST AI</b>Every model output that matters gets checked. Evals before claims.</li>
+                                <li><b>💸 NEAR-ZERO COST</b>Open models and free tiers, built to run without surprise bills.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience" class="experience">
+                <h2 class="section-title">EXPERIENCE <span class="kanji">経験</span></h2>
+                <p class="work-intro">Two internships building software with real teams: hardware, firmware and R&amp;D engineers, plus live production users.</p>
+                <div class="xp-list">
+                    <article class="xp-card" style="--xc: var(--accent-cyan)">
+                        <div class="xp-side">
+                            <span class="xp-badge">LATEST</span>
+                            <p class="xp-dates">AUG 2026 <span>TO</span> NOV 2026</p>
+                            <p class="xp-loc">📍 Bengaluru, India</p>
+                            <a class="xp-site" href="https://yudurobotics.com" target="_blank" rel="noopener">yudurobotics.com ↗</a>
+                        </div>
+                        <div class="xp-main">
+                            <p class="xp-role">FULL STACK DEVELOPER INTERN</p>
+                            <h3 class="xp-company"><a href="https://yudurobotics.com" target="_blank" rel="noopener">YUDU ROBOTICS</a></h3>
+                            <p class="xp-parent">A division of Evobi Automations Pvt. Ltd. · educational robots, drones &amp; 3D printers</p>
+                            <ul class="xp-points">
+                                <li>Debugged and resolved issues alongside <strong>hardware, firmware and R&amp;D teams</strong> in iterative cycles, shipping incremental fixes through Git/GitHub.</li>
+                                <li>Integrated software with robotics hardware over <strong>byte-level communication protocols</strong> for accurate, reliable data.</li>
+                                <li>Turned functional requirements into <strong>React.js control and monitoring interfaces</strong> for robotics systems.</li>
+                            </ul>
+                            <ul class="xp-tags"><li>React.js</li><li>Hardware integration</li><li>Byte-level protocols</li><li>Debugging</li><li>Git / GitHub</li></ul>
+                        </div>
+                    </article>
+                    <article class="xp-card" style="--xc: var(--accent-yellow)">
+                        <div class="xp-side">
+                            <span class="xp-badge">SHIPPED TO PROD</span>
+                            <p class="xp-dates">DEC 2025 <span>TO</span> FEB 2026</p>
+                            <p class="xp-loc">📍 Noida, India</p>
+                            <a class="xp-site" href="https://boldtrack.in" target="_blank" rel="noopener">boldtrack.in ↗</a>
+                            <a class="xp-site" href="https://niyainfo.com" target="_blank" rel="noopener">niyainfo.com ↗</a>
+                        </div>
+                        <div class="xp-main">
+                            <p class="xp-role">SOFTWARE DEVELOPMENT INTERN</p>
+                            <h3 class="xp-company"><a href="https://boldtrack.in" target="_blank" rel="noopener">BOLDTRACK</a></h3>
+                            <p class="xp-parent">A <a href="https://niyainfo.com" target="_blank" rel="noopener">Niya Info</a> company · live GPS fleet-tracking platform</p>
+                            <ul class="xp-points">
+                                <li>Took a <strong>conversational AI voice feature</strong> from requirements to production: technical documentation, testing, UAT, debugging and performance validation.</li>
+                                <li>Integrated third-party services through <strong>Python/FastAPI REST APIs</strong> and SQL workflows on MySQL, with authentication, async execution, retries and fault-tolerant error handling.</li>
+                                <li>Built <strong>speech-to-text, intent detection and an MCP server</strong> for LLM tools, and debugged live issues across teams.</li>
+                            </ul>
+                            <ul class="xp-tags"><li>Python</li><li>FastAPI</li><li>MySQL</li><li>Conversational AI</li><li>MCP</li><li>Speech-to-text</li></ul>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="work" class="portfolio-grid">
+                <h2 class="section-title">SELECTED WORK <span class="kanji">作品</span></h2>
+                <p class="work-intro">Six products I've designed, built and shipped, from an AI agent factory to a literacy app for kids. <strong>Click any panel</strong> to open its case file.</p>
+                <!-- Cards are rendered from projects-data.js -->
+                <div class="work-grid" id="work-grid"></div>
+            </section>
+
+            <section id="skills" class="toolkit">
+                <h2 class="section-title">TOOLKIT <span class="kanji">道具</span></h2>
+                <p class="work-intro">The tools behind the projects above, grouped by the job they do.</p>
+                <div class="toolkit-grid">
+                    <div class="tool-panel" style="--tc: var(--accent-yellow)">
+                        <h3><span aria-hidden="true">⌨️</span> LANGUAGES</h3>
+                        <ul class="tool-chips"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>C++</li><li>C</li><li>SQL</li></ul>
+                    </div>
+                    <div class="tool-panel" style="--tc: var(--accent-cyan)">
+                        <h3><span aria-hidden="true">🎨</span> FRONTEND</h3>
+                        <ul class="tool-chips"><li>React 19</li><li>Next.js</li><li>Tailwind CSS</li><li>WebGL2</li><li>PWA</li><li>Web Audio</li><li>Leaflet</li></ul>
+                    </div>
+                    <div class="tool-panel" style="--tc: var(--accent-magenta)">
+                        <h3><span aria-hidden="true">🗄️</span> BACKEND &amp; DATA</h3>
+                        <ul class="tool-chips"><li>FastAPI</li><li>Node.js</li><li>Spring Boot</li><li>PostgreSQL</li><li>PostGIS</li><li>Supabase</li><li>Prisma</li><li>SQLite</li></ul>
+                    </div>
+                    <div class="tool-panel" style="--tc: var(--accent-purple)">
+                        <h3><span aria-hidden="true">🧠</span> AI / ML</h3>
+                        <ul class="tool-chips"><li>LLM agents</li><li>RAG</li><li>Ollama</li><li>FAISS · BM25</li><li>sentence-transformers</li><li>OpenCV</li><li>MediaPipe</li><li>NumPy · Pandas</li></ul>
+                    </div>
+                    <div class="tool-panel" style="--tc: var(--accent-yellow)">
+                        <h3><span aria-hidden="true">📱</span> MOBILE</h3>
+                        <ul class="tool-chips"><li>React Native</li><li>Expo</li><li>On-device ML</li><li>iOS &amp; Android</li></ul>
+                    </div>
+                    <div class="tool-panel" style="--tc: var(--accent-cyan)">
+                        <h3><span aria-hidden="true">🚀</span> SHIP IT</h3>
+                        <ul class="tool-chips"><li>Docker</li><li>Git &amp; GitHub Actions</li><li>Vercel</li><li>Render</li><li>Cloudflare Workers</li><li>Postman</li><li>Figma</li></ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="journey" class="journey">
+                <h2 class="section-title">ORIGIN STORY <span class="kanji">物語</span></h2>
+                <ol class="timeline">
+                    <li class="chapter">
+                        <span class="ch-num">CH.1</span>
+                        <p class="ch-when">SCHOOL DAYS</p>
+                        <h3>SAINIK SCHOOL SUJANPUR TIRA</h3>
+                        <p>School Vice Captain. Best Cadet at NCC camp for the 'A' Certificate. Prizes in art, athletics and sports.</p>
+                    </li>
+                    <li class="chapter">
+                        <span class="ch-num">CH.2</span>
+                        <p class="ch-when">2023</p>
+                        <h3>JOINED SRMIST</h3>
+                        <p>B.Tech in Computer Science &amp; Engineering (AI-ML) at SRM Institute of Science and Technology, on a 100% SRMJEEE scholarship (AIR 62). CGPA 9.66/10.</p>
+                    </li>
+                    <li class="chapter">
+                        <span class="ch-num">CH.3</span>
+                        <p class="ch-when">LEVELLING UP</p>
+                        <h3>ACM, HACKATHONS &amp; CERTS</h3>
+                        <p>ACM member: hackathons, coding contests and workshops. Certified OCI 2025 Data Science Professional, SAP Generative AI Developer and MongoDB Developer.</p>
+                    </li>
+                    <li class="chapter">
+                        <span class="ch-num">CH.4</span>
+                        <p class="ch-when">2025</p>
+                        <h3>BUILDING FOR PEOPLE</h3>
+                        <p>A dyslexia letter-tracing module, multimodal mental-health detection and an SRM academic chatbot. In December: first internship, at BoldTrack.</p>
+                    </li>
+                    <li class="chapter">
+                        <span class="ch-num">CH.5</span>
+                        <p class="ch-when">2026</p>
+                        <h3>SHIPPING SEASON</h3>
+                        <p>Shipped a voice AI feature to production at BoldTrack, built robot interfaces at Yudu Robotics, and launched six products, from Sambhal to Aura.</p>
+                    </li>
+                    <li class="chapter is-next">
+                        <span class="ch-num">CH.6</span>
+                        <p class="ch-when">2027 →</p>
+                        <h3>TO BE CONTINUED…</h3>
+                        <p>Graduating with a B.Tech. The next chapter could be with your team.</p>
+                        <a href="#contact" class="ch-link">LET'S WRITE IT ▸</a>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="contact" class="contact-section">
+                <h2 class="glitch-text" data-text="LET'S TALK">LET'S TALK</h2>
+                <p>Internship, collaboration or a wild idea? My inbox is open.</p>
+                <a href="mailto:pragyanshsuman47@gmail.com" class="btn btn-massive action-bubble">SEND MESSAGE</a>
+                <div class="contact-cards">
+                    <button type="button" class="contact-card" id="copy-email" data-email="pragyanshsuman47@gmail.com">
+                        <svg class="ico"><use href="#i-mail"/></svg>
+                        <span class="cc-label">EMAIL</span>
+                        <span class="cc-value">pragyanshsuman47<wbr>@gmail.com</span>
+                        <span class="cc-hint" id="copy-hint">CLICK TO COPY</span>
+                    </button>
+                    <a class="contact-card" href="https://www.linkedin.com/in/pragyansh-suman" target="_blank" rel="noopener">
+                        <svg class="ico"><use href="#i-linkedin"/></svg>
+                        <span class="cc-label">LINKEDIN</span>
+                        <span class="cc-value">/in/pragyansh-suman</span>
+                        <span class="cc-hint">CONNECT ↗</span>
+                    </a>
+                    <a class="contact-card" href="https://github.com/PragyanshSuman" target="_blank" rel="noopener">
+                        <svg class="ico"><use href="#i-github"/></svg>
+                        <span class="cc-label">GITHUB</span>
+                        <span class="cc-value">@PragyanshSuman</span>
+                        <span class="cc-hint">FOLLOW ↗</span>
+                    </a>
+                </div>
+                <p class="contact-meta">📍 India · studying at SRMIST, Chennai</p>
+            </section>
+        </main>
+
+        <footer>
+            <canvas id="freq-canvas"></canvas>
+            <div class="footer-content">
+                <p>© 2026 PRAGYANSH SUMAN · DESIGNED &amp; BUILT WITH ❤️ AND 🎶</p>
+                <a href="#top" class="footer-top">BACK TO TOP ▲</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Transition Elements -->
+    <div id="guitar-overlay" class="guitar-overlay">
+        <svg id="transition-guitar" class="transition-guitar" viewBox="0 0 1200 500">
+            <defs>
+                <!-- Chrome Gradient for hardware -->
+                <linearGradient id="chrome" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="30%" stop-color="#888888"/>
+                    <stop offset="50%" stop-color="#dddddd"/>
+                    <stop offset="100%" stop-color="#333333"/>
+                </linearGradient>
+                <!-- Glow Filter -->
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+                <!-- Halftone Pattern -->
+                <pattern id="guitar-halftone" patternUnits="userSpaceOnUse" width="8" height="8">
+                    <circle cx="4" cy="4" r="3" fill="#000000" opacity="0.4"/>
+                </pattern>
+            </defs>
+
+            <!-- Main Body Layer 1 (Drop Shadow Base) -->
+            <path d="M 400,230 L 50,40 L 220,250 L 50,460 L 400,270 Z" fill="#000" transform="translate(15, 15)"/>
+            <!-- Main Body Layer 2 (Magenta) -->
+            <path d="M 400,230 L 50,40 L 220,250 L 50,460 L 400,270 Z" fill="var(--accent-magenta)" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+            
+            <!-- Body Halftone Overlay -->
+            <path d="M 380,240 L 90,70 L 210,250 L 90,430 L 380,260 Z" fill="url(#guitar-halftone)"/>
+
+            <!-- Sharp Anime Pickguard (Cyan) -->
+            <path d="M 360,240 L 150,110 L 230,250 L 150,390 L 360,260 Z" fill="var(--accent-cyan)" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+            
+            <!-- Abstract Tech Lines on Body -->
+            <line x1="220" y1="250" x2="80" y2="400" stroke="var(--accent-yellow)" stroke-width="4"/>
+            <line x1="220" y1="250" x2="80" y2="100" stroke="var(--accent-yellow)" stroke-width="4"/>
+
+            <!-- The Infinite Core (Zoom Target) -->
+            <circle cx="250" cy="250" r="45" fill="#000" stroke="var(--accent-yellow)" stroke-width="8" filter="url(#glow)"/>
+            <circle cx="250" cy="250" r="25" fill="#000" stroke="var(--accent-cyan)" stroke-width="3"/>
+
+            <!-- Pickups (Dual Humbuckers) -->
+            <g transform="translate(290, 215)">
+                <rect x="0" y="0" width="25" height="70" rx="3" fill="#111" stroke="url(#chrome)" stroke-width="3"/>
+                <!-- Pole pieces -->
+                <circle cx="7" cy="10" r="2" fill="#fff"/><circle cx="7" cy="20" r="2" fill="#fff"/><circle cx="7" cy="30" r="2" fill="#fff"/><circle cx="7" cy="40" r="2" fill="#fff"/><circle cx="7" cy="50" r="2" fill="#fff"/><circle cx="7" cy="60" r="2" fill="#fff"/>
+                <circle cx="18" cy="10" r="2" fill="#fff"/><circle cx="18" cy="20" r="2" fill="#fff"/><circle cx="18" cy="30" r="2" fill="#fff"/><circle cx="18" cy="40" r="2" fill="#fff"/><circle cx="18" cy="50" r="2" fill="#fff"/><circle cx="18" cy="60" r="2" fill="#fff"/>
+            </g>
+            <g transform="translate(340, 215)">
+                <rect x="0" y="0" width="25" height="70" rx="3" fill="#111" stroke="url(#chrome)" stroke-width="3"/>
+                <circle cx="7" cy="10" r="2" fill="#fff"/><circle cx="7" cy="20" r="2" fill="#fff"/><circle cx="7" cy="30" r="2" fill="#fff"/><circle cx="7" cy="40" r="2" fill="#fff"/><circle cx="7" cy="50" r="2" fill="#fff"/><circle cx="7" cy="60" r="2" fill="#fff"/>
+                <circle cx="18" cy="10" r="2" fill="#fff"/><circle cx="18" cy="20" r="2" fill="#fff"/><circle cx="18" cy="30" r="2" fill="#fff"/><circle cx="18" cy="40" r="2" fill="#fff"/><circle cx="18" cy="50" r="2" fill="#fff"/><circle cx="18" cy="60" r="2" fill="#fff"/>
+            </g>
+
+            <!-- Control Knobs -->
+            <circle cx="180" cy="340" r="12" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+            <circle cx="220" cy="360" r="12" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+            <circle cx="260" cy="370" r="12" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+
+            <!-- Detailed Bridge -->
+            <rect x="175" y="215" width="25" height="70" rx="2" fill="url(#chrome)" stroke="#000" stroke-width="3"/>
+            <rect x="190" y="220" width="5" height="60" fill="#222"/>
+
+            <!-- Neck -->
+            <rect x="400" y="240" width="550" height="30" fill="#000"/>
+            <!-- Fretboard -->
+            <rect x="400" y="235" width="550" height="30" fill="#2a1f1a" stroke="#000" stroke-width="4"/>
+            
+            <!-- Frets -->
+            <path d="M 430,235 L 430,265 M 460,235 L 460,265 M 490,235 L 490,265 M 520,235 L 520,265 M 550,235 L 550,265 M 580,235 L 580,265 M 610,235 L 610,265 M 640,235 L 640,265 M 670,235 L 670,265 M 700,235 L 700,265 M 730,235 L 730,265 M 760,235 L 760,265 M 790,235 L 790,265 M 820,235 L 820,265 M 850,235 L 850,265 M 880,235 L 880,265 M 910,235 L 910,265" stroke="url(#chrome)" stroke-width="2"/>
+
+            <!-- Inlays (Glowing Cyan Diamonds) -->
+            <g fill="var(--accent-cyan)" filter="url(#glow)">
+                <polygon points="505,245 510,250 505,255 500,250"/>
+                <polygon points="565,245 570,250 565,255 560,250"/>
+                <polygon points="625,245 630,250 625,255 620,250"/>
+                <polygon points="685,245 690,250 685,255 680,250"/>
+                <!-- 12th fret double inlay -->
+                <polygon points="745,242 750,247 745,252 740,247"/>
+                <polygon points="745,248 750,253 745,258 740,253"/>
+                <polygon points="805,245 810,250 805,255 800,250"/>
+            </g>
+
+            <!-- Headstock (Sharp Hook design) -->
+            <path d="M 950,235 L 1100,200 L 1150,235 L 1120,245 L 1140,265 L 950,265 Z" fill="var(--accent-yellow)" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 960,240 L 1080,210 L 1120,240 L 960,260 Z" fill="url(#guitar-halftone)"/>
+
+            <!-- Tuning Pegs -->
+            <circle cx="980" cy="225" r="8" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+            <circle cx="1010" cy="217" r="8" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+            <circle cx="1040" cy="210" r="8" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+            <circle cx="1070" cy="202" r="8" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+            <circle cx="1100" cy="235" r="8" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+            <circle cx="1120" cy="255" r="8" fill="url(#chrome)" stroke="#000" stroke-width="2"/>
+
+            <!-- 6 Strings -->
+            <g id="guitar-strings-idle" class="guitar-strings-idle">
+                <line x1="185" y1="238" x2="960" y2="238" stroke="#fff" stroke-width="1.5"/>
+                <line x1="185" y1="241" x2="975" y2="241" stroke="#fff" stroke-width="1.5"/>
+                <line x1="185" y1="244" x2="990" y2="244" stroke="#fff" stroke-width="1.5"/>
+                <line x1="185" y1="247" x2="1005" y2="247" stroke="#fff" stroke-width="1.5"/>
+                <line x1="185" y1="250" x2="1020" y2="250" stroke="#fff" stroke-width="1.5"/>
+                <line x1="185" y1="253" x2="1035" y2="253" stroke="#fff" stroke-width="1.5"/>
+            </g>
+
+            <!-- Animating Wobble Strings (Uses SVG SMIL to keep ends attached) -->
+            <g id="guitar-strings-active" class="guitar-strings-active" style="display: none;">
+                <path d="M 185,238 Q 580,238 960,238" stroke="#fff" stroke-width="1.5" fill="none">
+                    <animate attributeName="d" values="M 185,238 Q 580,238 960,238; M 185,238 Q 580,218 960,238; M 185,238 Q 580,258 960,238; M 185,238 Q 580,238 960,238" dur="0.08s" repeatCount="indefinite"/>
+                </path>
+                <path d="M 185,241 Q 580,241 975,241" stroke="#fff" stroke-width="1.5" fill="none">
+                    <animate attributeName="d" values="M 185,241 Q 580,241 975,241; M 185,241 Q 580,221 975,241; M 185,241 Q 580,261 975,241; M 185,241 Q 580,241 975,241" dur="0.10s" repeatCount="indefinite"/>
+                </path>
+                <path d="M 185,244 Q 580,244 990,244" stroke="#fff" stroke-width="1.5" fill="none">
+                    <animate attributeName="d" values="M 185,244 Q 580,244 990,244; M 185,244 Q 580,224 990,244; M 185,244 Q 580,264 990,244; M 185,244 Q 580,244 990,244" dur="0.07s" repeatCount="indefinite"/>
+                </path>
+                <path d="M 185,247 Q 580,247 1005,247" stroke="#fff" stroke-width="1.5" fill="none">
+                    <animate attributeName="d" values="M 185,247 Q 580,247 1005,247; M 185,247 Q 580,227 1005,247; M 185,247 Q 580,267 1005,247; M 185,247 Q 580,247 1005,247" dur="0.11s" repeatCount="indefinite"/>
+                </path>
+                <path d="M 185,250 Q 580,250 1020,250" stroke="#fff" stroke-width="1.5" fill="none">
+                    <animate attributeName="d" values="M 185,250 Q 580,250 1020,250; M 185,250 Q 580,230 1020,250; M 185,250 Q 580,270 1020,250; M 185,250 Q 580,250 1020,250" dur="0.09s" repeatCount="indefinite"/>
+                </path>
+                <path d="M 185,253 Q 580,253 1035,253" stroke="#fff" stroke-width="1.5" fill="none">
+                    <animate attributeName="d" values="M 185,253 Q 580,253 1035,253; M 185,253 Q 580,233 1035,253; M 185,253 Q 580,273 1035,253; M 185,253 Q 580,253 1035,253" dur="0.06s" repeatCount="indefinite"/>
+                </path>
+            </g>
+        </svg>
+    </div>
+    <!-- Project case file (filled in by app.js) -->
+    <div id="project-view" class="project-view" role="dialog" aria-modal="true" aria-labelledby="project-title" aria-hidden="true">
+        <div class="pv-topbar">
+            <span class="pv-issue" id="pv-issue">ISSUE #01</span>
+            <button id="close-project" class="btn close-btn" aria-label="Close case file">✕ CLOSE</button>
+        </div>
+        <article class="pv-page" id="pv-page">
+            <header class="pv-head">
+                <p class="pv-kicker" id="pv-kicker"></p>
+                <h1 class="glitch-text pv-title" id="project-title" data-text=""></h1>
+                <p class="pv-tagline" id="pv-tagline"></p>
+            </header>
+            <div class="pv-grid">
+                <section class="pv-panel pv-media">
+                    <div class="pv-stage" id="pv-stage"></div>
+                    <div class="pv-thumbs" id="pv-thumbs"></div>
+                </section>
+                <section class="pv-panel pv-story">
+                    <h3>THE STORY</h3>
+                    <p id="pv-story"></p>
+                    <div class="pv-links" id="pv-links"></div>
+                </section>
+                <section class="pv-panel pv-powers">
+                    <h3>POWER MOVES</h3>
+                    <ol class="pv-highlights" id="pv-highlights"></ol>
+                </section>
+                <section class="pv-panel pv-stack">
+                    <h3>BUILT WITH</h3>
+                    <ul class="pv-chips" id="pv-stack"></ul>
+                </section>
+            </div>
+            <nav class="pv-nav" aria-label="Other projects">
+                <button class="btn pv-step" id="pv-prev">◀ <span id="pv-prev-name">PREV</span></button>
+                <button class="btn pv-step" id="pv-next"><span id="pv-next-name">NEXT</span> ▶</button>
+            </nav>
+        </article>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio-source" src="assets/audio/paper-skies.mp3" loop preload="none"></audio>
+
+    <script src="projects-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

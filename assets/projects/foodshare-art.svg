@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+  <defs>
+    <pattern id="d" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#000" opacity=".3"/></pattern>
+  </defs>
+  <!-- steam -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#000" stroke-width="11">
+      <path d="M172 100 q-12 -14 0 -28 q12 -14 0 -28"/><path d="M200 94 q-12 -14 0 -28 q12 -14 0 -28"/><path d="M228 100 q-12 -14 0 -28 q12 -14 0 -28"/>
+    </g>
+    <g stroke="#fff" stroke-width="5">
+      <path d="M172 100 q-12 -14 0 -28 q12 -14 0 -28"/><path d="M200 94 q-12 -14 0 -28 q12 -14 0 -28"/><path d="M228 100 q-12 -14 0 -28 q12 -14 0 -28"/>
+    </g>
+  </g>
+  <!-- bowl -->
+  <ellipse cx="200" cy="222" rx="80" ry="8" fill="#000" opacity=".35"/>
+  <rect x="168" y="200" width="64" height="14" rx="4" fill="#130f26" stroke="#000" stroke-width="5"/>
+  <path d="M106 138 H294 Q290 202 200 208 Q110 202 106 138 Z" fill="#ff2a85" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M120 150 H280 Q272 196 200 200 Q128 196 120 150 Z" fill="url(#d)"/>
+  <path d="M116 166 Q200 182 284 166" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="200" cy="138" rx="96" ry="15" fill="#fff6d6" stroke="#000" stroke-width="6"/>
+  <path d="M122 138 Q136 110 160 124 Q176 98 200 116 Q224 96 242 122 Q264 108 278 138 Q200 150 122 138 Z" fill="#ffeb00" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#ff2a85" stroke="#000" stroke-width="3"><circle cx="168" cy="126" r="6"/><circle cx="222" cy="120" r="7"/><circle cx="252" cy="130" r="5"/></g>
+  <g fill="#00c896" stroke="#000" stroke-width="3"><path d="M190 112 q6 -14 18 -10 q-4 12 -18 10z"/></g>
+  <!-- heart -->
+  <g transform="translate(318 74) rotate(14) scale(1.7)">
+    <path d="M0 10 C-22 -8 -12 -28 0 -15 C12 -28 22 -8 0 10 Z" fill="#ffeb00" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-9 -12 q-4 3 -3 8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- handover code tag -->
+  <g transform="rotate(-14 92 82)">
+    <path d="M44 62 H118 L136 82 L118 102 H44 Z" fill="#00f0ff" stroke="#000" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="121" cy="82" r="5" fill="#fff" stroke="#000" stroke-width="3"/>
+    <g fill="#000"><rect x="54" y="76" width="7" height="13" rx="2"/><rect x="65" y="76" width="7" height="13" rx="2"/><rect x="76" y="76" width="7" height="13" rx="2"/><rect x="87" y="76" width="7" height="13" rx="2"/><rect x="98" y="76" width="7" height="13" rx="2"/></g>
+  </g>
+  <g fill="#fff" stroke="#000" stroke-width="3" stroke-linejoin="round">
+    <path d="M330 150 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/>
+    <path d="M66 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+  </g>
+</svg>

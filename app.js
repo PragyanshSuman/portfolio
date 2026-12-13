@@ -262,7 +262,7 @@ function artHTML(p) {
 }
 
 function cardHTML(p, i, reverse) {
-    const cls = ['project-card', p.layout === 'feature' && 'is-feature', reverse && 'is-reverse'].filter(Boolean).join(' ');
+    const cls = ['project-card', p.layout === 'feature' && 'is-feature', p.layout === 'wide' && 'is-wide', reverse && 'is-reverse'].filter(Boolean).join(' ');
     return `
     <article class="${cls}" data-project="${p.id}" style="--pc:${p.accent}; --d:${(i % 3) * 90}ms">
         <div class="pc-cover">
@@ -274,11 +274,11 @@ function cardHTML(p, i, reverse) {
             <p class="pc-kicker">${esc(p.kicker)}</p>
             <h3 class="pc-title">${esc(p.title)}</h3>
             <p class="pc-tagline">${esc(p.tagline)}</p>
-            ${p.layout === 'feature' ? `<ul class="pc-points">${p.highlights.slice(0, 3).map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+            ${p.layout ? `<ul class="pc-points">${p.highlights.slice(0, 3).map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
             <ul class="pc-tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
             <div class="pc-actions">
                 ${p.live ? ext(p.live, 'pc-btn is-live', 'LIVE ↗') : ''}
-                ${ext(p.code, 'pc-btn', 'CODE ↗')}
+                ${ext(p.code, 'pc-btn', `${esc(p.codeLabel || 'CODE')} ↗`)}
                 <button class="pc-btn pc-open" type="button" aria-haspopup="dialog">CASE FILE ▸</button>
             </div>
         </div>
@@ -359,7 +359,7 @@ function renderProject(i) {
     pv.links.innerHTML = [
         p.live && ext(p.live, 'btn pv-link is-live', 'LIVE DEMO ↗'),
         p.extra && ext(p.extra.href, 'btn pv-link', `${esc(p.extra.label)} ↗`),
-        ext(p.code, 'btn pv-link is-code', 'VIEW CODE ↗'),
+        ext(p.code, 'btn pv-link is-code', `${esc(p.codeLabel || 'VIEW CODE')} ↗`),
     ].filter(Boolean).join('');
 
     pv.prevName.textContent = PROJECTS[(i - 1 + n) % n].title;

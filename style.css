@@ -897,6 +897,31 @@ footer.transitioning {
     border-left: var(--border-width) solid var(--border-color);
 }
 
+/* ---- Wide card: a full-width row on desktop, a normal card below that ---- */
+@media (max-width: 1024px) {
+    .is-wide .pc-points { display: none; }
+}
+@media (min-width: 1025px) {
+    .project-card.is-wide {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        min-height: 400px;
+    }
+    .is-wide .pc-cover {
+        flex: 1.35;
+        height: auto;
+        border-bottom: 0;
+        border-right: var(--border-width) solid var(--border-color);
+    }
+    .is-wide .pc-body {
+        flex: 1;
+        justify-content: center;
+        padding: 2rem;
+    }
+    .is-wide .pc-title { font-size: 3.4rem; }
+    .is-wide .pc-tagline { font-size: 1.2rem; }
+}
+
 /* ---- Drawn covers: sunburst + halftone + illustration ---- */
 .art {
     --a: var(--accent-magenta);

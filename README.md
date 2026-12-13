@@ -7,7 +7,7 @@ An audio-reactive, comic-book style portfolio. Press **Start Experience** and th
 ## What's inside
 
 - **Experience**: internships at Yudu Robotics and BoldTrack
-- **Selected work**: six shipped projects (Aura, SRM Compass, ForgeAI, LexiLeap, Sambhal, FoodShare Pro), each with a full case file
+- **Selected work**: seven shipped projects (Aura, SRM Compass, Nudge, ForgeAI, LexiLeap, Sambhal, FoodShare Pro), each with a full case file
 - **Toolkit, origin story and contact**
 
 ## Tech

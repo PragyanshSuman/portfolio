@@ -1,4 +1,5 @@
 // Project data: the single source of truth for the work grid and the case-file view.
+// layout: 'feature' (two thirds wide) or 'wide' (a full-width row); leave out for a normal card.
 // cover.img → a screenshot; cover.art → a hand-drawn pop-art cover (see artHTML in app.js).
 const GH = 'https://github.com/PragyanshSuman';
 
@@ -53,6 +54,34 @@ const PROJECTS = [
             { src: 'assets/projects/srm-cover.webp', alt: 'Dashboard, dark theme' },
             { src: 'assets/projects/srm-light.webp', alt: 'Dashboard, light theme' },
             { src: 'assets/projects/srm-timetable.webp', alt: 'Weekly timetable view' },
+        ],
+    },
+    {
+        id: 'nudge',
+        title: 'NUDGE',
+        kicker: 'Reminders app · PWA + Android',
+        accent: '#9d00ff',
+        layout: 'wide',
+        tagline: 'Reminders, plans and notes you type the way you talk.',
+        story: "Type \"pay rent on 5th of every month 10am\" and Nudge works out the date, shows you a card to check, and reminds you on time. No forms, no date pickers and no account. Most messages are understood on the device itself, Hinglish included. The same app runs as an installable website on phones and laptops and as an Android app whose reminders ring even when it's closed.",
+        highlights: [
+            ['Talks like you do', '"kal shaam 6 baje doctor", "gym every weekday 7am" and "move dentist to friday 5pm" all just work.'],
+            ['Smart reminder ladders', 'Deadlines, exams and bills each get their own run-up of reminders, with quiet hours respected.'],
+            ['Plans as graphs', 'One sentence becomes a step-by-step graph; each step unlocks when the ones before it are done.'],
+            ['Website watchers', 'The Android app watches official pages and tells you when the answer appears, with a quote and a link.'],
+            ['Yours by default', 'Data stays on your device. Google sync is optional, and private notes never leave the device.'],
+        ],
+        stack: ['Vanilla JS', 'PWA', 'Capacitor · Android', 'Firebase sync', 'On-device parsing', 'Optional LLMs (Groq · Gemini · OpenRouter)'],
+        tags: ['JavaScript', 'PWA', 'Android', 'Firebase'],
+        live: 'https://pragyanshsuman.github.io/nudge-app/',
+        code: `${GH}/nudge-app`,
+        codeLabel: 'GITHUB', // the repo holds the published build, not the source
+        cover: { img: 'assets/projects/nudge-cover.webp', alt: 'Nudge on three phones: the home screen, the month calendar and a trip plan' },
+        gallery: [
+            { src: 'assets/projects/nudge-cover.webp', alt: 'Home, calendar and plans on a phone, light theme' },
+            { src: 'assets/projects/nudge-dark.webp', alt: 'Home, calendar and plans on a phone, dark theme' },
+            { src: 'assets/projects/nudge-calendar.webp', alt: 'Month calendar on a laptop' },
+            { src: 'assets/projects/nudge-plan.webp', alt: 'A trip plan shown as a graph of steps' },
         ],
     },
     {
